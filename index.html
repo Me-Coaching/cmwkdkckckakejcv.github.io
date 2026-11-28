@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vanguard Scan — Переход в Telegram</title>
+    <meta name="description" content="Vanguard Scan — поисковая система по Telegram. Переходите в нашего бота.">
+    <link rel="icon" type="image/svg+xml" href="https://telegram.org/img/website_icon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://telegram.org/img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://telegram.org/img/favicon-16x16.png">
+    <link rel="alternate icon" href="https://telegram.org/img/favicon.ico" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --tg-blue: #2783DE;
+            --tg-blue-soft: #E5F2FC;
+            --text: #2C2C2B;
+            --text-secondary: #7D7A75;
+            --canvas: #FFFFFF;
+            --surface: #F9F8F7;
+            --border: #E6E5E3
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--canvas);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px
+        }
+
+        .card {
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            padding: 48px 32px;
+            background: var(--surface);
+            border-radius: 12px;
+            border: 1px solid var(--border)
+        }
+
+        .icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--tg-blue-soft);
+            border-radius: 50%
+        }
+
+        .icon svg {
+            width: 36px;
+            height: 36px
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 12px
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            margin-bottom: 32px
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: var(--tg-blue);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.2s ease
+        }
+
+        .btn:hover {
+            background: #1E6FBE
+        }
+
+        .btn svg {
+            width: 20px;
+            height: 20px
+        }
+
+        .counter {
+            margin-top: 24px;
+            font-size: 14px;
+            color: var(--text-secondary)
+        }
+
+        .counter span {
+            font-weight: 600;
+            color: var(--text)
+        }
+
+        .brand {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 28px;
+            letter-spacing: 0.02em
+        }
+
+        .brand span {
+            color: var(--tg-blue);
+            font-weight: 600
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root {
+                --text: #FFFFFF;
+                --text-secondary: rgba(255, 255, 255, 0.65);
+                --canvas: #191919;
+                --surface: #202020;
+                --border: rgba(255, 255, 255, 0.20);
+                --tg-blue: #5E9FE8;
+                --tg-blue-soft: rgba(94, 159, 232, 0.12)
+            }
+            .btn {
+                background: var(--tg-blue)
+            }
+            .btn:hover {
+                background: #4A8BD0
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.5-5.97c.73-.33 1.43.18 1.15 1.3l-2.64 12.43c-.18.86-.71 1.07-1.44.67l-3.96-2.92-1.9 1.84c-.22.22-.4.4-.83.4z" fill="#2783DE"></path>
+            </svg>
+        </div>
+        <h1>Переходим в Telegram</h1>
+        <p>Сейчас вы будете перенаправлены в нашего Telegram-бота <b>Vanguard Scan</b>. Если переход не произошёл автоматически, нажмите кнопку ниже.</p>
+        <a href="#" id="button" class="btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.5-5.97c.73-.33 1.43.18 1.15 1.3l-2.64 12.43c-.18.86-.71 1.07-1.44.67l-3.96-2.92-1.9 1.84c-.22.22-.4.4-.83.4z"></path>
+            </svg>
+            Открыть в Telegram
+        </a>
+        <div class="counter">Перенаправление через <span id="count">3</span> сек.</div>
+        <div class="brand">Vanguard<span>Scan</span></div>
+    </div>
+    <script>
+        (async function () {
+            let domain = "VanguardScan_bot";
+            try {
+                const res = await fetch("bots.env", { cache: "no-store" });
+                if (res.ok) {
+                    const text = await res.text();
+                    const m = text.match(/^\s*BOT_DOMAIN\s*=\s*(.+)\s*$/m);
+                    if (m && m[1]) {
+                        domain = m[1].trim().replace(/^["']|["']$/g, "").replace(/^@/, "");
+                    }
+                }
+            } catch (e) {}
+
+            const tgUrl = "tg://resolve?domain=" + encodeURIComponent(domain);
+            const webUrl = "https://t.me/" + encodeURIComponent(domain);
+            const btn = document.getElementById("button");
+            btn.href = tgUrl;
+
+            let sec = 3;
+            const counter = document.getElementById("count");
+            const timer = setInterval(function () {
+                sec--;
+                if (counter) counter.textContent = sec;
+                if (sec <= 0) {
+                    clearInterval(timer);
+                    window.location.href = tgUrl;
+                    setTimeout(function () {
+                        window.location.href = webUrl;
+                    }, 800);
+                }
+            }, 1000);
+        })();
+    </script>
+</body>
+</html>
