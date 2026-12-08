@@ -47,7 +47,6 @@ body{
   background-position:center;
   will-change:transform;
   transform:translate3d(0,0,0) scale(1.1);
-  transition:transform .08s cubic-bezier(.22,1,.36,1);
   filter:brightness(.25) saturate(120%) blur(3px);
 }
 .snow{position:fixed;inset:0;z-index:1;pointer-events:none}
@@ -275,6 +274,11 @@ input[type="range"]::-moz-range-thumb{
     <div class="avatar" role="img" aria-label="Аватар yykwi"></div>
     <div class="info"><h1 class="name">yykwi</h1></div>
     <nav class="social-links" aria-label="Ссылки">
+      <a href="https://t.me/VanguardScan_bot" target="_blank" rel="noopener" class="social-link">
+        <img class="icon" src="https://i.ibb.co/939kw3RN/43-36175-FE.png" alt="">
+        <span class="label">Бот</span>
+        <span class="handle">t.me/VanguardScan_bot</span>
+      </a>
       <a href="https://t.me/ui_coach" target="_blank" rel="noopener" class="social-link">
         <img class="icon" src="https://i.ibb.co/939kw3RN/43-36175-FE.png" alt="">
         <span class="label">Личка</span>
@@ -296,7 +300,6 @@ input[type="range"]::-moz-range-thumb{
   const menuBtn = $('menuBtn'), settings = $('settings');
   const playPause = $('playPause'), volume = $('volume');
   const canvas = $('snow'), ctx = canvas.getContext('2d');
-  const bgImage = $('bgImage');
   let flakes = [], W = 0, H = 0, windPhase = 0, DPR = 1;
 
   const getTargetVolume = () => parseFloat(volume.value) / 100;
@@ -353,106 +356,6 @@ input[type="range"]::-moz-range-thumb{
   resize();
   window.addEventListener('resize', resize);
   draw();
-
-  let targetX = 0, targetY = 0;
-  let currentX = 0, currentY = 0;
-  const MAX_OFFSET = 18;
-  const BG_OFFSET = 45;
-
-  function setTarget(nx, ny) {
-    targetX = nx * MAX_OFFSET;
-    targetY = ny * MAX_OFFSET;
-  }
-
-  function applyTilt() {
-    currentX += (targetX - currentX) * 0.15;
-    currentY += (targetY - currentY) * 0.15;
-
-    block.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
-
-    const bgX = -currentX * (BG_OFFSET / MAX_OFFSET);
-    const bgY = -currentY * (BG_OFFSET / MAX_OFFSET);
-    bgImage.style.transform = `translate3d(${bgX}px, ${bgY}px, 0) scale(1.1)`;
-
-    requestAnimationFrame(applyTilt);
-  }
-  requestAnimationFrame(applyTilt);
-
-  function handleOrientation(e) {
-    const beta = e.beta || 0;
-    const gamma = e.gamma || 0;
-    const nx = Math.max(-1, Math.min(1, gamma / 45));
-    const ny = Math.max(-1, Math.min(1, beta / 45));
-    setTarget(nx, ny);
-  }
-
-  let lastShake = 0;
-  function handleMotion(e) {
-    const acc = e.accelerationIncludingGravity;
-    if (!acc) return;
-    const x = acc.x || 0, y = acc.y || 0, z = acc.z || 0;
-    const magnitude = Math.sqrt(x*x + y*y + z*z);
-    if (magnitude > 18 && Date.now() - lastShake > 100) {
-      lastShake = Date.now();
-      const rx = (Math.random() - 0.5) * 2;
-      const ry = (Math.random() - 0.5) * 2;
-      setTarget(rx, ry);
-      setTimeout(() => {
-        setTarget(0, 0);
-      }, 200);
-    }
-  }
-
-  function attachMotion() {
-    window.addEventListener('deviceorientation', handleOrientation, { passive: true });
-    window.addEventListener('devicemotion', handleMotion, { passive: true });
-  }
-
-  function requestMotionPermission() {
-    const needsPermission =
-      (typeof DeviceOrientationEvent !== 'undefined' &&
-       typeof DeviceOrientationEvent.requestPermission === 'function') ||
-      (typeof DeviceMotionEvent !== 'undefined' &&
-       typeof DeviceMotionEvent.requestPermission === 'function');
-
-    if (!needsPermission) {
-      attachMotion();
-      return;
-    }
-
-    const askOrientation =
-      typeof DeviceOrientationEvent !== 'undefined' &&
-      typeof DeviceOrientationEvent.requestPermission === 'function'
-        ? DeviceOrientationEvent.requestPermission().catch(() => 'denied')
-        : Promise.resolve('granted');
-
-    const askMotion =
-      typeof DeviceMotionEvent !== 'undefined' &&
-      typeof DeviceMotionEvent.requestPermission === 'function'
-        ? DeviceMotionEvent.requestPermission().catch(() => 'denied')
-        : Promise.resolve('granted');
-
-    Promise.all([askOrientation, askMotion]).then(([o, m]) => {
-      if (o === 'granted') window.addEventListener('deviceorientation', handleOrientation, { passive: true });
-      if (m === 'granted') window.addEventListener('devicemotion', handleMotion, { passive: true });
-    });
-  }
-
-  let motionRequested = false;
-  function initMotion() {
-    if (motionRequested) return;
-    motionRequested = true;
-    requestMotionPermission();
-  }
-
-  if (typeof DeviceOrientationEvent !== 'undefined' &&
-      typeof DeviceOrientationEvent.requestPermission !== 'function') {
-    initMotion();
-  }
-
-  ['click','touchstart','pointerdown','keydown'].forEach(ev => {
-    window.addEventListener(ev, initMotion, { once: true, passive: true });
-  });
 
   bgm.volume = getTargetVolume();
 
