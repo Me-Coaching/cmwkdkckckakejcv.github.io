@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>injecta</title>
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css">
 
     <style>
         * {
@@ -47,16 +48,19 @@
             width: 72px;
             height: 72px;
             margin: 0 auto 24px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: var(--tg-blue-soft);
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--tg-blue-soft);
-            border-radius: 50%
         }
 
-        .icon svg {
-            width: 36px;
-            height: 36px
+        .icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
         h1 {
@@ -90,9 +94,10 @@
             background: #1E6FBE
         }
 
-        .btn svg {
-            width: 20px;
-            height: 20px
+        .btn i {
+            font-size: 20px;
+            line-height: 1;
+            color: #fff
         }
 
         .counter {
@@ -122,6 +127,9 @@
             .btn:hover {
                 background: #4A8BD0
             }
+            .btn i {
+                color: #fff
+            }
         }
     </style>
 </head>
@@ -129,10 +137,7 @@
 
     <div class="card">
         <div class="icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#2783DE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 2 11 13"/>
-                <path d="M22 2 15 22l-4-9-9-4 20-7z"/>
-            </svg>
+            <img src="https://i.postimg.cc/vTF4VqTh/IMG-20261218-172019-874.jpg" alt="injecta">
         </div>
 
         <h1>injecta</h1>
@@ -140,10 +145,7 @@
 Если переход не произошел, воспользуйтесь кнопкой ниже.</p>
 
         <a id="button" class="btn" href="tg://resolve?domain=injectaagent_bot">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 2 11 13"/>
-                <path d="M22 2 15 22l-4-9-9-4 20-7z"/>
-            </svg>
+            <i class="fi fi-brands-telegram"></i>
             Открыть бота
         </a>
 
